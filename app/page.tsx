@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { exportBudget } from "../lib/exportBudget";
 
 const budgetItems = [
   { category: "Food", amount: 4000, color: "bg-pink-100" },
@@ -245,19 +246,31 @@ if (!isLoaded) {
                 A quick look at where your money is going.
               </p>
             </div>
+            
 
-            <button 
-              className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-500"
-              onClick={() => {
-                setEditingIndex(null);
-                setCategory("");
-                setAmount("");
-                setIsPopupOpen(true);
-              }}
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => exportBudget(income, items)}
+                className="rounded-full bg-green-500 px-5 py-2 text-sm font-semibold text-white hover:bg-green-600"
+              >
+                Download Excel
+              </button>
 
-            >
-              + Add Budget Item
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingIndex(null);
+                  setCategory("");
+                  setAmount("");
+                  setIsPopupOpen(true);
+                }}
+                className="rounded-full bg-orange-400 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-500"
+              >
+                + Add Budget Item
+              </button>
+            </div>
+
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
